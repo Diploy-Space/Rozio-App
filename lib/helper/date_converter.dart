@@ -1,0 +1,268 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_sixvalley_ecommerce/localization/language_constrants.dart';
+import 'package:flutter_sixvalley_ecommerce/main.dart';
+import 'package:intl/intl.dart';
+
+class DateConverter {
+  static String localToIsoString(DateTime dateTime) {
+    return DateFormat('d MMMM, yyyy ').format(dateTime.toLocal());
+  }
+
+  static String formatDate(DateTime dateTime) {
+    return DateFormat('yyyy-MM-dd hh:mm:ss').format(dateTime);
+  }
+
+  static String estimatedDate(DateTime dateTime) {
+    return DateFormat('dd MMM yyyy').format(dateTime);
+  }
+
+  static DateTime convertStringToDatetime(String dateTime) {
+    return DateTime.tryParse(dateTime)?.toLocal() ?? (DateFormat("yyyy-MM-dd hh:mm:ss").tryParse(dateTime)?.toLocal() ?? DateTime.now());
+  }
+  static String dateStringMonthYear(DateTime? dateTime) {
+    if (dateTime == null) return '';
+    return DateFormat('d MMM,y').format(dateTime);
+  }
+
+  static DateTime isoStringToLocalDate(String dateTime) {
+    final parsed = DateTime.tryParse(dateTime);
+    if (parsed != null) return parsed.toLocal();
+    try {
+      return DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(dateTime, true).toLocal();
+    } catch (_) {
+      try {
+        return DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime).toLocal();
+      } catch (_) {
+        return DateTime.now();
+      }
+    }
+  }
+
+  static String localDateToIsoStringAMPM(DateTime dateTime) {
+    return DateFormat('dd/MM/yyyy').format(dateTime.toLocal());
+  }
+
+  static String supportTicketDateFormat(DateTime dateTime) {
+    return DateFormat('h:mm a dd MMM,yyyy').format(dateTime.toLocal());
+  }
+
+  static String localDateToIsoStringAMPMOrder(DateTime dateTime) {
+    return DateFormat('dd MMM yyyy, h:mm a ').format(dateTime.toLocal());
+  }
+
+  static String isoStringToLocalTimeOnly(String dateTime) {
+    return DateFormat('HH:mm').format(isoStringToLocalDate(dateTime));
+  }
+
+  static String getLocalTimeWithAMPM(String dateTime) {
+    return DateFormat('hh:mm a ').format(isoStringToLocalDate(dateTime));
+  }
+
+  static String isoStringToLocalDateOnly(String dateTime) {
+    return DateFormat('dd:MM:yy').format(isoStringToLocalDate(dateTime));
+  }
+
+  static String localDateToIsoString(DateTime dateTime) {
+    return DateFormat('yyyy-MM-dd HH:mm:ss').format(dateTime.toLocal());
+  }
+
+  static String isoStringToLocalDateAndTime(String dateTime) {
+    return DateFormat('dd-MMM-yyyy hh:mm a').format(isoStringToLocalDate(dateTime));
+  }
+
+  static String isoStringToLocalDateAndTimeConversation(String dateTime) {
+    return DateFormat('dd MMM yyyy \'at\' ${_timeFormatter()}').format(isoUtcStringToLocalDate(dateTime));
+  }
+
+  static DateTime isoUtcStringToLocalDate(String dateTime) {
+    return isoStringToLocalDate(dateTime);
+  }
+
+  static String dateFormatForWalletBonus(String dateTime) {
+    return DateFormat('dd MMM, yyyy').format(isoStringToLocalDate(dateTime));
+  }
+  static String dateTimeStringToDateTime(String dateTime) {
+    final dt = DateTime.tryParse(dateTime) ?? DateFormat('yyyy-MM-ddTHH:mm:ss').tryParse(dateTime) ?? DateTime.now();
+    return DateFormat('dd MMM, yyyy').format(dt.toLocal());
+  }
+
+  static String dateTimeStringToDateAndTime(String dateTime) {
+    final dt = DateTime.tryParse(dateTime) ?? DateFormat('yyyy-MM-ddTHH:mm:ss').tryParse(dateTime) ?? DateTime.now();
+    return DateFormat('hh:mm a, dd MMM yyyy').format(dt.toLocal());
+  }
+
+  static String dateTimeStringToMonthDateAndTime(String dateTime) {
+    final dt = DateTime.tryParse(dateTime) ?? DateFormat('yyyy-MM-ddTHH:mm:ss').tryParse(dateTime) ?? DateTime.now();
+    return DateFormat('MMMM d, yyyy').format(dt.toLocal());
+  }
+
+  static String refundDateTime(String dateTime) {
+    final dt = DateTime.tryParse(dateTime) ?? DateFormat('yyyy-MM-ddTHH:mm:ss').tryParse(dateTime) ?? DateTime.now();
+    return DateFormat('dd MMM yyyy').format(dt.toLocal());
+  }
+
+  static String estimatedDateYear(DateTime dateTime) {
+    return DateFormat('dd-MM-yyyy').format(dateTime);
+  }
+  static String inboxLocalDateToIsoStringAMPM(DateTime dateTime) {
+    return DateFormat('${_timeFormatter()} | dd-MMM-yyyy ').format(dateTime.toLocal());
+  }
+
+  static DateTime isoUtcStringToLocalTimeOnly(String dateTime) {
+    return DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(dateTime, true).toLocal();
+  }
+
+  static String convertStringTimeToDate(DateTime time) {
+    return DateFormat('EEE \'at\' ${_timeFormatter()}').format(time.toLocal());
+  }
+
+  static String convertStringTimeToDateChatting(DateTime time) {
+    return DateFormat('EEE \'at\' ${_timeFormatter()}').format(time.toLocal());
+  }
+
+  static String convert24HourTimeTo12HourTimeWithDay(DateTime time, bool isToday) {
+    if(isToday){
+      return DateFormat('\'Today at\' ${_timeFormatter()}').format(time);
+    }else{
+      return DateFormat('\'Yesterday at\' ${_timeFormatter()}').format(time);
+    }
+
+  }
+
+  static String convert24HourTimeTo12HourTime(DateTime time) {
+    return DateFormat(_timeFormatter()).format(time);
+  }
+
+
+  // static String _timeFormatter() {
+  //   return '24';
+  // }
+
+  static String _timeFormatter() {
+    return 'hh:mm a';
+  }
+
+  static String customTime(DateTime dateTime) {
+    DateTime now = DateTime.now();
+    DateTime justNow = now.subtract(const Duration(minutes: 1));
+    DateTime localDateTime = dateTime.toLocal();
+
+    if (!localDateTime.difference(justNow).isNegative) {
+      return 'just now';
+    }
+
+    String roughTimeString = DateFormat('jm').format(dateTime);
+
+    if (localDateTime.day == now.day && localDateTime.month == now.month && localDateTime.year == now.year) {
+      return roughTimeString;
+    }
+
+    DateTime yesterday = now.subtract(const Duration(days: 1));
+
+    if (localDateTime.day == yesterday.day && localDateTime.month == now.month && localDateTime.year == now.year) {
+      return 'yesterday';
+    }
+
+    if (now.difference(localDateTime).inDays < 4) {
+
+      String weekday = DateFormat('EEEE').format(dateTime.toLocal());
+
+      return weekday;
+    }
+
+    return localDateToIsoStringAMPM(dateTime);
+  }
+
+  static String compareDates(String inputDate) {
+    DateTime currentDate = DateTime.now();
+    DateTime? parsedDate = DateTime.tryParse(inputDate)?.toLocal();
+    if (parsedDate == null) return inputDate;
+
+    Duration difference = currentDate.difference(parsedDate);
+    int hoursDifference = difference.inHours;
+    int daysDifference = difference.inDays;
+
+    final context = Get.context;
+    if (hoursDifference < 1) {
+      return DateFormat('hh:mm a').format(parsedDate);
+    } else if (hoursDifference >= 1 && hoursDifference <= 23) {
+      return context != null ? '$hoursDifference ${getTranslated("hr_ago", context)}' : '$hoursDifference hr ago';
+    } else if (daysDifference == 1) {
+      return context != null ? '${getTranslated("yesterday", context)}' : 'yesterday';
+    } else if (daysDifference >= 2 && daysDifference <= 7) {
+      return context != null ? '$daysDifference ${getTranslated("days_ago", context)}' : '$daysDifference days ago';
+    } else {
+      return DateFormat('MM/dd/yyyy').format(parsedDate);
+    }
+  }
+
+  static int countDays(DateTime? dateTime) {
+    if (dateTime == null) return 0;
+    final startDate = dateTime;
+    final endDate = DateTime.now();
+    final difference = endDate.difference(startDate).inDays;
+    return difference;
+  }
+
+  static String getRelativeDateStatus(String inputDate, BuildContext context) {
+    try {
+      final parsedDate = DateTime.parse(inputDate);
+      final currentDate = DateTime.now();
+      final normalizedParsedDate = DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
+      final normalizedCurrentDate = DateTime(currentDate.year, currentDate.month, currentDate.day);
+      final difference = normalizedCurrentDate.difference(normalizedParsedDate).inDays;
+
+      if (difference == 0) {
+        return getTranslated("today", context) ?? '';
+      } else if (difference == 1) {
+        return getTranslated("yesterday", context) ?? '';
+      } else {
+        return DateFormat('MM/dd/yyyy').format(parsedDate);
+      }
+    } catch (e) {
+      return getTranslated("invalid_date", context) ?? ''; // Localized "Invalid date"
+    }
+  }
+
+  static String formatDateWithCommaAnd24Hour(DateTime dateTime) {
+    return DateFormat('dd MMM, yyyy, HH:mm').format(dateTime.toLocal());
+  }
+
+  static String monthDayYear(DateTime dateTime) => DateFormat('MM/dd/yyyy').format(dateTime);
+  static String yearMonthDay(DateTime dateTime) => DateFormat('yyyy-MM-dd').format(dateTime);
+  static String yearMonthDayTime(DateTime dateTime) => DateFormat('yyyy-MM-dd HH:mm:ss').format(dateTime);
+  static String monthDayYearTime(DateTime dateTime) => DateFormat('MM/dd/yyyy, h:mma').format(dateTime);
+
+  static String durationDateTime(DateTime dateTime) => DateFormat('MM/dd/yyyy hh:mm:ss a').format(dateTime);
+  static DateTime? convertDurationDateTimeFromString(String? dateTime) => DateFormat('MM/dd/yyyy hh:mm:ss a').tryParse(dateTime ?? '');
+
+  static DateTime? auctionClaimDeadline({
+    required String? claimStartTime,
+    required int? limitValue,
+    required String? limitUnit,
+  }) {
+    final start = DateTime.tryParse(claimStartTime?.trim() ?? '');
+    if (start == null || (limitValue ?? 0) <= 0) return null;
+
+    final unit = limitUnit?.toLowerCase().trim() ?? '';
+
+    final Duration duration = unit == 'day' || unit == 'days'
+        ? Duration(days: limitValue!)
+        : unit == 'hour' || unit == 'hours'
+        ? Duration(hours: limitValue!)
+        : Duration(minutes: limitValue!);
+
+    return start.add(duration);
+  }
+
+  static String formatDuration(Duration duration) {
+    final int days = duration.inDays;
+    final int hours = duration.inHours.remainder(24);
+    final int minutes = duration.inMinutes.remainder(60);
+    final int seconds = duration.inSeconds.remainder(60);
+
+    if (days > 0) return '${days}d ${hours}h ${minutes}m';
+    return '${duration.inHours}h ${minutes}m ${seconds}s';
+  }
+
+}
